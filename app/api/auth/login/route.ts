@@ -1,11 +1,15 @@
-import { NextResponse } from "next/server";
+
+import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcrypt";
 import pool from "@/app/lib/db";
 import { createSession } from "@/app/lib/auth";
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
-    const { email, password } = await request.json();
+    const body = await request.json();
+
+    const email = body.email?.trim();
+    const password = body.password;
 
     if (!email || !password) {
       return NextResponse.json(
@@ -17,10 +21,12 @@ export async function POST(request: Request) {
       );
     }
 
+    // Find user in PostgreSQL
     const result = await pool.query(
       `SELECT id, name, email, password, campus
        FROM users
-       WHERE email = $1`,
+       WHERE LOWER(email) = LOWER($1)
+       LIMIT 1`,
       [email]
     );
 
@@ -36,12 +42,13 @@ export async function POST(request: Request) {
 
     const user = result.rows[0];
 
-    const passwordMatch = await bcrypt.compare(
+    // Verify password
+    const passwordMatches = await bcrypt.compare(
       password,
       user.password
     );
 
-    if (!passwordMatch) {
+    if (!passwordMatches) {
       return NextResponse.json(
         {
           success: false,
@@ -51,6 +58,7 @@ export async function POST(request: Request) {
       );
     }
 
+    // Create session
     const token = await createSession(user.id);
 
     const response = NextResponse.json({
@@ -64,22 +72,24 @@ export async function POST(request: Request) {
       },
     });
 
+    // Set authentication cookie
     response.cookies.set("campzii_session", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
-      maxAge: 60 * 60 * 24 * 7,
       path: "/",
+      maxAge: 7 * 24 * 60 * 60,
     });
 
     return response;
+
   } catch (error) {
-    console.error("Login error:", error);
+    console.error("LOGIN API ERROR:", error);
 
     return NextResponse.json(
       {
         success: false,
-        message: "Something went wrong",
+        message: "Login failed. Please try again.",
       },
       { status: 500 }
     );
