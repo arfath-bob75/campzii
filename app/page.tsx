@@ -73,11 +73,12 @@ export default function Home() {
       {/* Top Bar */}
       <header className="w-full max-w-6xl mx-auto px-5 sm:px-8 pt-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div
-            className="h-10 w-10 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-sm"
-            style={{ background: "var(--primary)" }}
-          >
-            C
+          <div className="h-11 w-11 rounded-xl overflow-hidden bg-white border border-[var(--border)] flex items-center justify-center shadow-sm p-1">
+            <img
+              src="/images/campzii-logo.webp"
+              alt="Campzii Logo"
+              className="h-full w-full object-contain"
+            />
           </div>
           <div>
             <span className="text-xl font-bold tracking-tight block leading-none">
@@ -311,7 +312,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="w-full max-w-6xl mx-auto px-5 sm:px-8 pb-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--muted)]">
         <span>Campzii • Buy. Sell. Exchange. On your campus.</span>
-        <span className="font-mono">Next.js Campus Marketplace</span>
+        <span className="font-mono"> Arfath Campus Marketplace</span>
       </footer>
     </main>
   );

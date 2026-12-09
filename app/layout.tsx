@@ -16,6 +16,11 @@ export const metadata: Metadata = {
   title: "Campzii — Buy, Sell & Exchange on Campus",
   description:
     "A student-first campus marketplace to buy, sell, and exchange textbooks, electronics, dorm essentials, and lab gear.",
+  icons: {
+    icon: "/images/campzii-logo.webp",
+    shortcut: "/images/campzii-logo.webp",
+    apple: "/images/campzii-logo.webp",
+  },
 };
 
 export default function RootLayout({

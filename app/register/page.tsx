@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-
+import CampziiLogo from "@/app/components/CampziiLogo";
 export default function RegisterPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -75,11 +75,12 @@ export default function RegisterPage() {
       {/* Top Header */}
       <header className="w-full max-w-6xl mx-auto flex items-center justify-between mb-6">
         <Link href="/" className="flex items-center gap-3">
-          <div
-            className="h-10 w-10 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-sm"
-            style={{ background: "var(--primary)" }}
-          >
-            C
+          <div className="h-10 w-10 rounded-xl overflow-hidden bg-white border border-[var(--border)] flex items-center justify-center shadow-sm p-1 shrink-0">
+            <img
+              src="/images/campzii-logo.webp"
+              alt="Campzii Logo"
+              className="h-full w-full object-contain"
+            />
           </div>
           <div>
             <span className="text-xl font-bold tracking-tight block leading-none text-[var(--foreground)]">

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-
+import CampziiLogo from "@/app/components/CampziiLogo";
 type User = {
   id: number;
   name: string;
@@ -191,11 +191,12 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Link href="/home" className="flex items-center gap-2.5">
-              <div
-                className="h-9 w-9 rounded-xl flex items-center justify-center text-white font-bold text-base shadow-sm"
-                style={{ background: "var(--primary)" }}
-              >
-                C
+              <div className="h-9 w-9 rounded-xl overflow-hidden bg-white border border-[var(--border)] flex items-center justify-center shadow-sm p-1 shrink-0">
+                <img
+                  src="/images/campzii-logo.webp"
+                  alt="Campzii Logo"
+                  className="h-full w-full object-contain"
+                />
               </div>
               <span className="text-xl font-bold tracking-tight text-[var(--foreground)]">
                 Campzii

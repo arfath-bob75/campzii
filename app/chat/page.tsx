@@ -131,17 +131,35 @@ export default function ChatListPage() {
         }}
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <Link href="/home" className="flex items-center gap-2.5">
-            <div
-              className="h-9 w-9 rounded-xl flex items-center justify-center text-white font-bold text-base shadow-sm"
-              style={{ background: "var(--primary)" }}
-            >
-              C
-            </div>
-            <span className="text-xl font-bold tracking-tight text-[var(--foreground)]">
-              Campzii
-            </span>
-          </Link>
+          {/* Logo and Campus */}
+          <div className="flex items-center gap-3 min-w-0">
+            <Link href="/home" className="flex items-center gap-2.5 shrink-0">
+              <div className="h-9 w-9 rounded-xl overflow-hidden bg-white border border-[var(--border)] flex items-center justify-center shadow-sm p-1 shrink-0">
+                <img
+                  src="/images/campzii-logo.webp"
+                  alt="Campzii Logo"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <span className="text-xl font-bold tracking-tight text-[var(--foreground)]">
+                Campzii
+              </span>
+            </Link>
+
+            {user?.campus && (
+              <span
+                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border truncate"
+                style={{
+                  background: "var(--surface-secondary)",
+                  borderColor: "var(--border)",
+                  color: "var(--muted)",
+                }}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" />
+                {user.campus}
+              </span>
+            )}
+          </div>
 
           <nav className="flex items-center gap-2 sm:gap-4">
             <Link
@@ -368,8 +386,7 @@ export default function ChatListPage() {
 
                             <p className="text-xs text-[var(--muted)] mt-1">
                               {isBuyer
-                                ? `Seller: ${otherPerson}`
-                                : `Buyer: ${otherPerson}`}
+                                ? `Seller: ${otherPerson}` : `Buyer: ${otherPerson}`}
                             </p>
 
                             {conversation.last_message ? (
